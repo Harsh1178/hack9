@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fitness Community</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      color: #2c3e50;
+    }
+
+    header p {
+      color: #7f8c8d;
+      font-size: 1.1em;
+    }
+
+    .section-title {
+      font-size: 1.8em;
+      color: #3498db;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 5px;
+    }
+
+    .community-feed {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .post {
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .post h3 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+
+    .post p {
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    .post-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85em;
+      margin-top: 10px;
+      color: #888;
+    }
+
+    .member-list {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .member {
+      background-color: #ecf0f1;
+      padding: 15px;
+      border-radius: 8px;
+      flex: 1 1 200px;
+      text-align: center;
+    }
+
+    .member img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .member h4 {
+      margin: 5px 0;
+      font-size: 1em;
+    }
+
+    .cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+   .leaderboard {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.leaderboard-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background-color: #f9f9f9;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+    .cta button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+
+    .cta button:hover {
+      background-color: #2980b9;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      padding: 18px 44px;
+      box-shadow: 0 2px 8px #efefef90;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+     .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 2px;
+    }
+    .logo .accent {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      
+      list-style: none;
+    }
+    .nav-links a {
+      color: #454545;
+      text-decoration: none;
+      font-weight: 600;
+     
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+     @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        gap: 1em;
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+     <nav style="background-color: rgb(144, 144, 220);">
+    <div class="logo">
+      Fit<span class="accent">Quest</span>
+    </div>
+    <ul class="nav-links">
+      <li ><a href="workout.html">Workout</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="badges.html">Badges</a></li>
+      <li><a href="progress.html">Progress</a></li>
+
+    </ul>
+  </nav>
+
+<div class="container">
+  <header>
+    <h1>💬 Fitness Community</h1>
+    <p>Connect, share, and grow with like-minded fitness enthusiasts.</p>
+  </header>
+
+<div class="section">
+  <!-- 🌐 Community Name -->
+  <h1 class="section-title" style="font-size: 2em; color: #2c3e50; margin-bottom: 10px;">
+    🏋️‍♀️ FitNation Community
+  </h1>
+  <h3 style="margin-bottom: 20px; color: #7f8c8d;">Join the challenge, climb the leaderboard, and celebrate your progress together!</h3>
+
+
+ <div class="section">
+    <h2 class="section-title">Leader Board</h2>
+    <ul class="leaderboard">
+      <li class="leaderboard-item"><span>🥇 Alex</span> <span>850 pts</span></li>
+      <li class="leaderboard-item"><span>🥈 Jamie</span> <span>790 pts</span></li>
+      <li class="leaderboard-item"><span>🥉 Sam</span> <span>720 pts</span></li>
+      <li class="leaderboard-item"><span>🏃 You</span> <span id="userPoints">680 pts</span></li>
+    </ul>
+
+    <div class="level-up" id="levelUpMessage" style="display: none;">
+      🎉 Congrats! You leveled up!
+    </div>
+  </div>
+
+  <!-- Community Feed -->
+  <div class="section">
+    <h2 class="section-title">Community Feed</h2>
+    <div class="community-feed">
+      <div class="post">
+        <h3>🏋️‍♂️ John posted a new workout!</h3>
+        <p>Just crushed leg day — 5 sets of squats and deadlifts. Feeling stronger already!</p>
+        <div class="post-footer">
+          <span>@johnfit</span>
+          <span>2 hours ago</span>
+        </div>
+      </div>
+      <div class="post">
+        <h3>🍎 Sarah shared a recipe</h3>
+        <p>Try my new protein smoothie recipe — banana, peanut butter, oats, and almond milk. 💪</p>
+        <div class="post-footer">
+          <span>@sarahhealth</span>
+          <span>5 hours ago</span>
+        </div>
+      </div>
+      <div class="post">
+        <h3>🔥 Weekly Challenge</h3>
+        <p>This week’s challenge: 10,000 steps a day for 7 days straight. Who’s in?</p>
+        <div class="post-footer">
+          <span>Community</span>
+          <span>1 day ago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Member Profiles -->
+  <div class="section">
+    <h2 class="section-title">Active Members</h2>
+    <div class="member-list">
+      <div class="member">
+        <img src="https://i.pravatar.cc/60?img=1" alt="User">
+        <h4>@fitemma</h4>
+        <p>Yoga & Wellness</p>
+      </div>
+      <div class="member">
+        <img src="https://i.pravatar.cc/60?img=5" alt="User">
+        <h4>@ironmike</h4>
+        <p>Strength Coach</p>
+      </div>
+      <div class="member">
+        <img src="https://i.pravatar.cc/60?img=7" alt="User">
+        <h4>@runnergirl</h4>
+        <p>Marathoner</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="cta">
+    <h2>Join the Conversation</h2>
+    <p>Be part of a growing fitness community. Share your journey and learn from others!</p>
+    <button onclick="window.location.href='signup.html'">Join Now</button>
+  </div>
+</div>
+
+</body>
+</html>
+

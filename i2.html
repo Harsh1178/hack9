@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitQuest - Gamified Fitness Tracker</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap");
+
+    :root {
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --accent: #ec4899;
+      --dark: #1f2937;
+      --light: #f9fafb;
+      --white: #fff;
+      --yellow: #fde68a;
+      --green: #a7f3d0;
+      --blue: #bfdbfe;
+      --purple: #ddd6fe;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      padding: 18px 48px;
+      box-shadow: 0 2px 8px #efefef90;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 2px;
+    }
+    .logo .accent {
+      color: var(--secondary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #454545;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.8em 2em;
+      border-radius: 99em;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s; 
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .section {
+      padding: 4rem 0;
+      text-align: center;
+    }
+    .section h2 {
+      font-size: 2.5rem;
+      margin: 0 0 1rem 0;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .section-desc {
+      color: #505070;
+      margin-bottom: 2.5rem;
+      font-size: 1.2rem;
+    }
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-pattern {
+      background: var(--primary);
+      background-image: radial-gradient(
+          at 47% 33%,
+          #6366f177 0,
+          transparent 59%
+        ),
+        radial-gradient(at 82% 65%, #8b5cf677 0, transparent 55%);
+      color: var(--white);
+      padding-top: 5.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .hero-section {
+      min-height: 600px;
+    }
+    .hero-content {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      flex: 2;
+      text-align: left;
+      margin-top: 2rem;
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 900;
+    }
+    .hero-text p {
+      font-size: 1.3rem;
+      margin-bottom: 2.2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--primary);
+      border-radius: 99em;
+      border: none;
+      padding: 1em 2.5em;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 6px 24px #0001;
+    }
+    .btn-white:hover {
+      background: #f4f4ff;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      border-radius: 99em;
+      padding: 1em 2.5em;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+    .hero-imgcard {
+      flex: 1.5;
+      display: flex;
+      justify-content: center;
+    }
+    .img-card {
+      background: var(--white);
+      border-radius: 2rem;
+      box-shadow: 0 0 40px #6662;
+      padding: 2rem 2.4rem;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+    .img-circle {
+      background: var(--primary);
+      /* opacity: 0.12; */
+      border-radius: 50%;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem auto;
+    }
+    .img-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .img-card h3 {
+      color: var(--dark);
+      margin: 8px 0 2px 0;
+    }
+    .imgcard-stats {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 1.5rem 0;
+    }
+    .imgcard-stats .stat {
+      flex: 1 1 70px;
+      background: var(--primary);
+      opacity: 0.12;
+      border-radius: 16px;
+      padding: 0.7rem 0.5rem 0.5rem 0.5rem;
+      color: inherit;
+    }
+    .imgcard-stats .workouts {
+      color: var(--primary);
+    }
+    .imgcard-stats .points {
+      color: var(--secondary);
+    }
+    .imgcard-stats .levels {
+      color: var(--accent);
+    }
+    .weekly-progress {
+      margin-top: 0.8rem;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e6e6fa;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress {
+      background: linear-gradient(
+        90deg,
+        var(--primary) 70%,
+        var(--accent) 100%
+      );
+      height: 100%;
+      border-radius: 6px;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.97rem;
+    }
+    .progress-num {
+      color: var(--primary);
+      font-weight: bold;
+    }
+    .features-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .feature-card {
+      background: var(--light);
+      padding: 2.2rem 1.8rem;
+      border-radius: 1.4rem;
+      min-width: 275px;
+      max-width: 360px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 24px #2221;
+      transition: 0.2s box-shadow, 0.2s transform;
+      text-align: left;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px) scale(1.035);
+      box-shadow: 0 16px 36px -6px #3333;
+    }
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: var(--primary);
+      /* opacity: 0.12; */
+      color: var(--primary);
+    }
+    .feature-icon.second {
+      background: var(--secondary);
+      color: var(--secondary);
+    }
+    .feature-icon.third {
+      background: var(--accent);
+      color: var(--accent);
+    }
+    .feature-card h3 {
+      margin-bottom: 0.5rem;
+    }
+    .feature-card ul {
+      list-style: none;
+      padding: 0.5rem 0 0 0;
+    }
+    .feature-card ul li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #606190;
+    }
+    .feature-card ul li i {
+      color: var(--primary);
+    }
+    .badges-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .badge-card {
+      background: var(--white);
+      border-radius: 1.4rem;
+      padding: 2rem 1rem 1.5rem 1rem;
+      min-width: 180px;
+      max-width: 240px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 14px #6662;
+      text-align: center;
+      transition: 0.2s box-shadow, 0.2s transform;
+    }
+    .badge-card:hover {
+      transform: scale(1.045);
+    }
+    .badge-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .badge-img img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .badge-img.yellow {
+      background: var(--yellow);
+    }
+    .badge-img.blue {
+      background: var(--blue);
+    }
+    .badge-img.green {
+      background: var(--green);
+    }
+    .badge-img.purple {
+      background: var(--purple);
+    }
+    .badge-card h3 {
+      margin: 0.7rem 0 0.35rem 0;
+    }
+    .progress-layout {
+      display: flex;
+      gap: 2.2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .progress-chart-card {
+      background: var(--light);
+      border-radius: 1.5rem;
+      box-shadow: 0 2px 24px #7a7afd25;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .progress-stats {
+      flex: 1 1 300px;
+      text-align: left;
+    }
+    .progress-stats h3 {
+      margin-top: 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .stat-card {
+      padding: 1.2rem 0.7rem;
+      border-radius: 1rem;
+      margin-bottom: 0.7rem;
+      color: #393967;
+      font-size: 0.99rem;
+      font-weight: 600;
+      background: var(--primary);
+      opacity: 0.11;
+    }
+    .stat-card.primary {
+      color: var(--primary);
+    }
+    .stat-card.secondary {
+      color: var(--secondary);
+    }
+    .stat-card.accent {
+      color: var(--accent);
+    }
+    .stat-card.yellow {
+      color: #ca8a04;
+      background: var(--yellow);
+    }
+    .testimonials-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2.4rem;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 1.3rem;
+      padding: 2rem 1.2rem 1.2rem 1.2rem;
+      min-width: 250px;
+      max-width: 340px;
+      box-shadow: 0 2px 14px #9984;
+      text-align: left;
+      position: relative;
+    }
+    .testimonial-user {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .testimonial-user img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .testimonial-user h4 {
+      margin: 0;
+      font-size: 1.13rem;
+    }
+    .testimonial-user p {
+      color: #606190;
+      margin: 0;
+      font-size: 0.97rem;
+    }
+    .testimonial-text {
+      margin-bottom: 0.9rem;
+      color: #54545a;
+    }
+    .stars {
+      color: #fde047;
+      letter-spacing: 2px;
+      font-size: 1.2rem;
+    }
+    footer {
+      background: var(--white);
+      color: #9b9eab;
+      padding: 1.3rem 0;
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 1.06rem;
+    }
+
+    @media (max-width: 1000px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text {
+        text-align: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .progress-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        gap: 1em;
+        padding: 18px 16px;
+      }
+      .features-grid,
+      .badges-grid,
+      .testimonials-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .progress-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    .feature-link {
+    font-weight: 700;           /* Bold */
+    color: black;               /* Solid black text */
+    text-decoration: none;
+    padding: 10px 0px;
+    border-radius: 8px;
+    transition : background-color 0.3s ease;
+}
+
+.feature-link:hover {
+    background-color: #e5e7eb;  /* Light gray hover effect */
+}
+.feature-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      Fit<span class="accent">Quest</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="10-excercise.html">Workout</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="badges.html">Badges</a></li>
+      <li><a href="progress.html">Progress</a></li>
+
+    </ul>
+  </nav>
+
+  <section class="hero-pattern hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Transform Your Fitness Journey Into an Adventure</h1>
+        <p>
+          Track workouts, earn rewards, and unlock achievements with our
+          gamified fitness tracker.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-white">Start Free Trial</button>
+         <a href="demo.html" target="_blank">
+  <button class="btn-outline">View Demo</button>
+</a>
+        </div>
+      </div>
+      <div class="hero-imgcard">
+        <div class="img-card">
+          <div class="img-circle">
+            <img
+              src="f1.jpg"
+            />
+          </div>
+          <h3>Your Personal Fitness Companion</h3>
+          <p class="img-desc">Track, compete, and achieve your goals</p>
+          <div class="imgcard-stats">
+            <div class="stat workouts">
+              <span>Workouts</span>
+              <strong>42</strong>
+            </div>
+            <div class="stat points">
+              <span>Points</span>
+              <strong>1,240</strong>
+            </div>
+            <div class="stat levels">
+              <span>Level</span>
+              <strong>12</strong>
+            </div>
+          </div>
+          <div class="weekly-progress">
+            <div class="progress-bar">
+              <div class="progress" style="width: 75%"></div>
+            </div>
+            <div class="progress-info">
+              <span>Weekly Goal</span>
+              <span class="progress-num">75%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="features" class="section">
+  <h2>Powerful Features</h2>
+  <p class="section-desc">
+    Everything you need to stay motivated and reach your fitness goals
+  </p>
+  <div class="features-grid">
+
+    <!-- Workout Card -->
+    <div class="feature-card">
+      <div class="feature-icon second">
+        <img src="https://img.icons8.com/color/48/dumbbell.png" alt="Workout Icon" />
+      </div>
+      <a href="10-excercise.html" class="feature-link">Workout</a>
+      <p>
+        Log your exercises, sets, reps, and weights with our intuitive interface.
+      </p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Custom workout plans</li>
+        <li><i class="fas fa-check-circle"></i> Exercise library</li>
+        <li><i class="fas fa-check-circle"></i> Progress photos</li>
+      </ul>
+    </div>
+
+    <!-- Gamification Card -->
+    <div class="feature-card">
+      <div class="feature-icon second">
+        <img src="https://img.icons8.com/color/48/trophy.png" alt="Gamification Icon" />
+      </div>
+      <a href="gamification.html" class="feature-link">Gamification</a>
+      <p>
+        Earn points, unlock badges, and level up as you complete fitness challenges.
+      </p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Achievement system</li>
+        <li><i class="fas fa-check-circle"></i> Daily challenges</li>
+        <li><i class="fas fa-check-circle"></i> Leaderboards</li>
+      </ul>
+    </div>
+
+    <!-- Progress Card -->
+    <div class="feature-card">
+      <div class="feature-icon third">
+        <img src="https://img.icons8.com/color/48/combo-chart--v1.png" alt="Progress Icon" />
+      </div>
+      <a href="progress.html" class="feature-link">Progress</a>
+      <p>
+        Visualize your progress with detailed charts and statistics.
+      </p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Custom charts</li>
+        <li><i class="fas fa-check-circle"></i> Goal tracking</li>
+        <li><i class="fas fa-check-circle"></i> Export data</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+
+  <section id="badges" class="section badges">
+    <h2>Earn Awesome Badges</h2>
+    <p class="section-desc">
+      Unlock achievements as you progress on your fitness journey
+    </p>
+    <div class="badges-grid">
+      <div class="badge-card">
+        <div class="badge-img yellow">
+          <img
+            src="b1.jpg"
+          />
+        </div>
+        <h3>Rookie</h3>
+        <p>Complete your first workout</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-img blue">
+          <img
+            src="b2.jpg"
+            alt="Consistency Badge"
+          />
+        </div>
+        <h3>Consistency</h3>
+        <p>7-day workout streak</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-img green">
+          <img
+            src="b3.jpg"
+            alt="Endurance Badge"
+          />
+        </div>
+        <h3>Endurance</h3>
+        <p>Complete 10 cardio sessions</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-img purple">
+          <img
+            src="b4.jpg"
+            alt="Strength Badge"
+          />
+        </div>
+        <h3>Strength</h3>
+        <p>Lift 1000kg total</p>
+      </div>
+    </div>
+    <div class="center">
+      <button class="btn-primary mt-2">View All Badges</button>
+    </div>
+  </section>
+
+  <section id="progress" class="section">
+    <h2>Track Your Progress</h2>
+    <p class="section-desc">
+      Visualize your fitness journey with detailed analytics
+    </p>
+    <div class="progress-layout">
+      <div class="progress-chart-card">
+        <canvas id="progressChart" width="400" height="250"></canvas>
+      </div>
+      <div class="progress-stats">
+        <h3>Your Fitness Analytics</h3>
+        <p>
+          Our detailed charts help you understand your progress over time and
+          stay motivated to reach your goals.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-card primary">
+            <span>Calories Burned</span>
+            <strong>12,450</strong>
+          </div>
+          <div class="stat-card secondary">
+            <span>Workout Time</span>
+            <strong>68 hrs</strong>
+          </div>
+          <div class="stat-card accent">
+            <span>Current Streak</span>
+            <strong>12 days</strong>
+          </div>
+          <div class="stat-card yellow">
+            <span>Goals Achieved</span>
+            <strong>18/25</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section testimonials">
+    <h2>What Our Users Say</h2>
+    <p class="section-desc">
+      Join thousands of satisfied users who transformed their fitness journey
+    </p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-user">
+          <img
+            src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Portrait of a smiling woman in workout clothes&id=user-01"
+            alt="Sarah Johnson"
+          />
+          <div>
+            <h4>Sarah Johnson</h4>
+            <p>Fitness Enthusiast</p>
+          </div>
+        </div>
+        <p class="testimonial-text">
+          "FitQuest turned exercise from a chore into a game. I've never been
+          this consistent with my workouts!"
+        </p>
+        <div class="stars">
+          <i class="fas fa-star"></i
+          ><i class="fas fa-star"></i><i class="fas fa-star"></i
+          ><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-user">
+          <img
+            src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Portrait of a smiling man in athletic wear&id=user-02"
+            alt="Michael Chen"
+          />
+          <div>
+            <h4>Michael Chen</h4>
+            <p>Marathon Runner</p>
+          </div>
+        </div>
+        <p class="testimonial-text">
+          "The badge system kept me motivated during my marathon training. I
+          unlocked all running badges in 3 months!"
+        </p>
+        <div class="stars">
+          <i class="fas fa-star"></i
+          ><i class="fas fa-star"></i><i class="fas fa-star"></i
+          ><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-user">
+          <img
+            src="https://placeholder-image-service.onrender.com/image/80x80?prompt=Portrait of a smiling woman with yoga mat&id=user-03"
+            alt="Jessica Williams"
+          />
+          <div>
+            <h4>Jessica Williams</h4>
+            <p>Yoga Practitioner</p>
+          </div>
+        </div>
+        <p class="testimonial-text">
+          "I love the analytics and goal-setting—it makes each achievement feel
+          like a real milestone!"
+        </p>
+        <div class="stars">
+          <i class="fas fa-star"></i
+          ><i class="fas fa-star"></i><i class="fas fa-star"></i
+          ><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; 2025 FitQuest. All rights reserved.</footer>
+
+  <script>
+    // Chart.js Example Progress Chart
+    document.addEventListener("DOMContentLoaded", () => {
+      const ctx = document.getElementById("progressChart").getContext("2d");
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+          datasets: [
+            {
+              label: "Active Days",
+              data: [8, 11, 16, 14, 20, 22, 25],
+              backgroundColor: "rgba(99, 102, 241, 0.2)",
+              borderColor: "#6366F1",
+              borderWidth: 3,
+              tension: 0.4,
+              fill: true,
+              pointBackgroundColor: "#EC4899",
+              pointRadius: 6,
+            },
+          ],
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: "#eee" } },
+            x: { grid: { color: "#f3f3ff" } },
+          },
+        },
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+Open this file directly in any modern browser to view the full design with embedded style and interactive progress chart.

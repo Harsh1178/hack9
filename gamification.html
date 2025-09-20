@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fitness Gamification</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      color: #2c3e50;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #7f8c8d;
+      font-size: 1.1em;
+    }
+
+    h2 {
+      color: #3498db;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 3px;
+      background-color: #3498db;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .badge-list, .challenge-list, .leaderboard {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .badge-item, .challenge-item, .leaderboard-item {
+      background-color: #ecf0f1;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-item span,
+    .challenge-item span,
+    .leaderboard-item span {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .complete-button {
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .badge-unlocked {
+      background-color: #f1c40f;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .level-up {
+      background-color: #8e44ad;
+      color: white;
+      padding: 10px;
+      margin-top: 20px;
+      border-radius: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏆 Fitness Gamification</h1>
+    <p>Earn points, unlock badges, and level up as you complete fitness challenges.</p>
+  </header>
+
+  <!-- Achievements Section -->
+  <div class="section">
+    <h2>Achievements & Badges</h2>
+    <ul class="badge-list" id="badgeList">
+      <li class="badge-item"><span>🏅 5-Day Streak</span> <div class="badge-unlocked">Unlocked</div></li>
+      <li class="badge-item"><span>🔥 1000 Calories Burned</span> <div class="badge-unlocked">Unlocked</div></li>
+      <li class="badge-item"><span>💪 10 Workouts Completed</span> <div style="color: #7f8c8d;">Locked</div></li>
+    </ul>
+  </div>
+
+  <!-- Daily Challenges -->
+  <div class="section">
+    <h2>Daily Challenges</h2>
+    <ul class="challenge-list" id="challengeList">
+      <li class="challenge-item">
+        <span>Walk 5,000 steps</span>
+        <button class="complete-button" onclick="completeChallenge(this)">Complete</button>
+      </li>
+      <li class="challenge-item">
+        <span>Do 20 push-ups</span>
+        <button class="complete-button" onclick="completeChallenge(this)">Complete</button>
+      </li>
+      <li class="challenge-item">
+        <span>Drink 2L of water</span>
+        <button class="complete-button" onclick="completeChallenge(this)">Complete</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="section">
+    <h2>Leaderboard</h2>
+    <ul class="leaderboard">
+      <li class="leaderboard-item"><span>🥇 Alex</span> <span>850 pts</span></li>
+      <li class="leaderboard-item"><span>🥈 Jamie</span> <span>790 pts</span></li>
+      <li class="leaderboard-item"><span>🥉 Sam</span> <span>720 pts</span></li>
+      <li class="leaderboard-item"><span>🏃 You</span> <span id="userPoints">680 pts</span></li>
+    </ul>
+
+    <div class="level-up" id="levelUpMessage" style="display: none;">
+      🎉 Congrats! You leveled up!
+    </div>
+  </div>
+</div>
+
+<script>
+  let userPoints = 680;
+
+  function completeChallenge(button) {
+    // Disable button
+    button.disabled = true;
+    button.textContent = "Completed";
+
+    // Add points
+    userPoints += 50;
+    document.getElementById("userPoints").textContent = userPoints + " pts";
+
+    // Show level up message if crossed a threshold
+    if (userPoints >= 750 && userPoints < 800) {
+      document.getElementById("levelUpMessage").style.display = "block";
+    }
+  }
+</script>
+
+</body>
+</html>
